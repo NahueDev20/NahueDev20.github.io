@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nahuel Ojeda, portafolio</title>
+<meta name="claude:search" content="Portafolio web de un técnico universitario en programación, con sus proyectos de software: una calculadora de costos de impresión 3D, una app para docentes, un panel con bot de Telegram, un entorno aislado para analizar archivos y varios proyectos académicos. Primera pantalla verde pizarra con cuadrícula y captura de la aplicación, después tarjetas de proyectos con capturas, habilidades, experiencia y contacto.">
+<meta name="description" content="Nahuel Ojeda, Técnico Universitario en Programación (UTN). Proyectos en Python, JavaScript, Java, SQL y Docker.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light dark;
+  --pizarra:#1d3a32;      /* verde pizarra */
+  --pizarra2:#16302a;
+  --tiza:#f3f6f2;         /* blanco tiza */
+  --pla:#ff6a2b;          /* naranja filamento */
+  --bg:light-dark(#ffffff,#0f1f1b);
+  --ink:light-dark(#14231f,#e9efec);
+  --soft:light-dark(#4a5c56,#a9bab4);
+  --line:light-dark(#dbe4e0,#2a423b);
+  --panel:light-dark(#f2f6f4,#16302a);
+  --chip:light-dark(#e6eeea,#22423a);
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Archivo",system-ui,sans-serif;font-variation-settings:"wdth" 100;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:3px solid var(--pla);outline-offset:3px;border-radius:6px}
+.band{padding-block:clamp(40px,6vw,88px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+h1,h2,h3{line-height:1.05;margin:0;font-weight:800}
+h2{font-size:clamp(32px,4.4vw,48px);font-variation-settings:"wdth" 72;letter-spacing:-.01em}
+h3{font-size:clamp(22px,2.4vw,28px);font-variation-settings:"wdth" 80}
+p{margin:0}
+
+/* Barra superior */
+nav{position:sticky;top:0;z-index:5;background:var(--pizarra2);color:var(--tiza);padding-inline:max(5vw,16px)}
+nav .wrap{display:flex;align-items:center;gap:20px;min-height:60px;overflow-x:auto}
+nav .marca{font-weight:800;font-variation-settings:"wdth" 75;font-size:20px;text-decoration:none;margin-right:auto;white-space:nowrap}
+nav a.l{text-decoration:none;opacity:.85;white-space:nowrap;padding:10px 2px}
+nav a.l:hover{opacity:1;text-decoration:underline;text-underline-offset:5px}
+
+/* Portada: pizarra con la cuadrícula de 10 mm de la cama de impresión */
+header{background-color:var(--pizarra);color:var(--tiza);
+  background-image:linear-gradient(rgba(243,246,242,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(243,246,242,.06) 1px,transparent 1px);
+  background-size:28px 28px}
+header .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,4vw,64px);align-items:center}
+header h1{font-size:clamp(54px,9vw,112px);font-variation-settings:"wdth" 62;letter-spacing:-.02em;line-height:.92}
+.rol{font-size:clamp(19px,2vw,23px);font-weight:600;margin-top:18px;font-variation-settings:"wdth" 90}
+.intro{margin-top:16px;max-width:52ch;color:#cfdcd6}
+.acciones{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid var(--tiza)}
+.btn.p{background:var(--pla);border-color:var(--pla);color:#1a0d06}
+.btn:hover{transform:translateY(-1px)}
+.datos{margin-top:22px;font-size:15px;color:#cfdcd6}
+.datos b{color:var(--tiza)}
+.ventana{border-radius:14px;overflow:hidden;box-shadow:0 30px 60px -20px rgba(0,0,0,.55);border:1px solid rgba(243,246,242,.18);background:#1b1d21;transform:rotate(1.2deg)}
+.ventana .barra{display:flex;gap:7px;padding:10px 12px;background:#2a2d33}
+.ventana .barra i{width:11px;height:11px;border-radius:50%;background:#555a62}
+.ventana .barra i:first-child{background:var(--pla)}
+.pie-foto{font-size:14px;color:#cfdcd6;margin-top:16px;text-align:right}
+@media (prefers-reduced-motion:reduce){.ventana{transform:none}.btn:hover{transform:none}}
+@media (max-width:860px){header .wrap{grid-template-columns:minmax(0,1fr)}.ventana{transform:none}.pie-foto{text-align:left}}
+
+/* Proyecto destacado */
+.cabeza{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 32px;margin-bottom:clamp(24px,3vw,40px)}
+.cabeza p{max-width:58ch;color:var(--soft)}
+.destacado{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(24px,3.5vw,56px);align-items:start}
+.tipo{font-size:15px;color:var(--soft);margin:8px 0 14px}
+ul.hace{margin:0;padding-left:1.1em}
+ul.hace li{margin:6px 0}
+ul.hace li::marker{color:var(--pla)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;padding:0;list-style:none}
+.chips li{background:var(--chip);border-radius:6px;padding:3px 10px;font-size:14px;font-weight:600}
+.galeria{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:thin}
+.galeria figure{flex:0 0 86%;scroll-snap-align:start;margin:0}
+.galeria img{border-radius:12px;border:1px solid var(--line);width:100%;height:auto;aspect-ratio:auto}
+.galeria figcaption{font-size:14px;color:var(--soft);margin-top:8px}
+.flechas{display:flex;gap:10px;margin-top:6px}
+.flechas button{min-width:44px;min-height:44px;border-radius:999px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-weight:700;cursor:pointer;padding:0 16px}
+.flechas button:hover{border-color:var(--pla)}
+@media (max-width:860px){.destacado{grid-template-columns:minmax(0,1fr)}}
+
+/* Grilla de proyectos */
+.grilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:clamp(16px,2vw,28px);margin-top:clamp(40px,5vw,72px)}
+.proy{background:var(--panel);border-radius:16px;padding:clamp(20px,2.4vw,30px);display:flex;flex-direction:column}
+.proy .foto{margin:-4px -4px 18px;border-radius:10px;overflow:hidden;aspect-ratio:16/9;background:#e9e3d8}
+.proy .foto img{width:100%;height:100%;object-fit:cover}
+.proy .enlace{margin-top:auto;padding-top:18px}
+.enlace a{font-weight:700;text-decoration-color:var(--pla);text-decoration-thickness:2px;text-underline-offset:4px}
+
+/* Más proyectos: lista */
+.mas{background:var(--panel)}
+.lista{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.lista li{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,5fr) minmax(0,3fr);gap:8px 28px;padding:20px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.lista h3{font-size:21px}
+.lista .que{color:var(--soft)}
+.lista .con{font-size:14px;font-weight:600}
+.lista .con a{display:inline-block;margin-top:4px}
+@media (max-width:760px){.lista li{grid-template-columns:minmax(0,1fr)}}
+
+/* Habilidades */
+.habs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:28px 36px}
+.habs h3{font-size:20px;padding-bottom:8px;border-bottom:3px solid var(--pla);margin-bottom:12px}
+.habs p{color:var(--soft)}
+
+/* Experiencia */
+.linea{list-style:none;margin:0;padding:0}
+.linea li{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr);gap:6px 32px;padding:22px 0;border-top:1px solid var(--line)}
+.linea .cuando{font-weight:700;color:var(--soft)}
+.linea h3{font-size:22px}
+.linea .donde{color:var(--soft);margin:4px 0 8px}
+@media (max-width:640px){.linea li{grid-template-columns:minmax(0,1fr)}}
+
+/* Contacto */
+footer{background:var(--pizarra);color:var(--tiza)}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:end}
+footer h2{font-size:clamp(40px,6vw,72px);font-variation-settings:"wdth" 62}
+footer p{color:#cfdcd6;margin-top:12px;max-width:48ch}
+.contacto{display:grid;gap:14px;font-size:18px}
+.contacto a{font-weight:700;text-underline-offset:5px;text-decoration-color:var(--pla)}
+.contacto span{display:block;font-size:14px;color:#cfdcd6}
+.firma{grid-column:1/-1;font-size:14px;color:#a9bab4;border-top:1px solid rgba(243,246,242,.18);padding-top:18px}
+@media (max-width:760px){footer .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+
+<nav aria-label="Secciones">
+  <div class="wrap">
+    <a class="marca" href="#inicio">Nahuel Ojeda</a>
+    <a class="l" href="#proyectos">Proyectos</a>
+    <a class="l" href="#habilidades">Habilidades</a>
+    <a class="l" href="#experiencia">Experiencia</a>
+    <a class="l" href="#contacto">Contacto</a>
+  </div>
+</nav>
+
+<header id="inicio" class="band">
+  <div class="wrap">
+    <div>
+      <h1>Nahuel<br>Ojeda</h1>
+      <p class="rol">Técnico Universitario en Programación (UTN)</p>
+      <p class="intro">Programo herramientas que uso todos los días: una calculadora de costos para mi emprendimiento de impresión 3D, una app para organizar horarios y viajes de docentes, un panel con bot de Telegram y un entorno aislado para analizar archivos sospechosos. Busco mi primer puesto en IT: desarrollo, QA, soporte o seguridad.</p>
+      <div class="acciones">
+        <a class="btn p" href="#proyectos">Ver proyectos</a>
+        <a class="btn" href="https://github.com/MatrixGuays">GitHub</a>
+        <a class="btn" href="mailto:nahuedev20@gmail.com">Escribirme</a>
+      </div>
+      <p class="datos"><b>Python, JavaScript, Java, SQL, Docker y Git.</b> Disponibilidad full time e inmediata. González Catán, Buenos Aires.</p>
+    </div>
+    <figure style="margin:0">
+      <div class="ventana">
+        <div class="barra" aria-hidden="true"><i></i><i></i><i></i></div>
+        <img src="calculadora-app.webp" width="1246" height="821" alt="Pantalla principal de la Calculadora TeacherMaker: archivo cargado, placas laminadas, costo de producción y precios para la web y Mercado Libre">
+      </div>
+      <figcaption class="pie-foto">Calculadora TeacherMaker, mi proyecto más grande</figcaption>
+    </figure>
+  </div>
+</header>
+
+<main>
+<section id="proyectos" class="band">
+  <div class="wrap">
+    <div class="cabeza">
+      <h2>Proyectos</h2>
+      <p>Cada uno nació de un problema real, mío o de mi trabajo. Acá está qué hace cada uno y con qué está hecho.</p>
+    </div>
+
+    <article class="destacado" aria-labelledby="p-calc">
+      <div>
+        <h3 id="p-calc">Calculadora TeacherMaker</h3>
+        <p class="tipo">Proyecto propio en desarrollo, 2026. Aplicación de escritorio para Windows.</p>
+        <ul class="hace">
+          <li>Lee archivos .3mf y .stl, lamina cada placa con Bambu Studio y obtiene los gramos y el tiempo de impresión.</li>
+          <li>Calcula el costo real (material, luz, desgaste y margen de error) y el precio para la web y para Mercado Libre, con comisión e impuestos descontados.</li>
+          <li>Prepara la cama de impresión con vista previa 3D y llena la placa con todas las copias que entran.</li>
+          <li>Arma presupuestos en PDF, el texto de cada publicación y fotos de producto con Blender.</li>
+          <li>Instalador para Windows con actualización automática; las versiones se publican en GitHub.</li>
+        </ul>
+        <ul class="chips" aria-label="Tecnologías">
+          <li>Bambu Studio</li><li>Blender</li><li>GitHub</li><li>Windows</li>
+        </ul>
+        <div class="flechas" aria-label="Mover capturas">
+          <button type="button" id="ant" aria-label="Captura anterior">Anterior</button>
+          <button type="button" id="sig" aria-label="Captura siguiente">Siguiente</button>
+        </div>
+      </div>
+      <div class="galeria" id="galeria" tabindex="0" aria-label="Capturas de la Calculadora TeacherMaker">
+        <figure><img src="calculadora-cama.webp" width="1400" height="1076" loading="lazy" alt="Ventana Preparar la cama: 78 copias de una pieza en vista 3D, con soportes en verde, filamento y tiempo totales"><figcaption>Preparar la cama: 78 copias laminadas, revisadas capa por capa.</figcaption></figure>
+        <figure><img src="calculadora-presupuesto.webp" width="1400" height="1065" loading="lazy" alt="Ventana Presupuesto con multiplicador de venta, descuento y vista previa del presupuesto en PDF"><figcaption>Presupuesto en PDF con marca, descuento y ganancia que solo ve el vendedor.</figcaption></figure>
+        <figure><img src="calculadora-publicacion.webp" width="1400" height="1006" loading="lazy" alt="Ventana Preparar la publicación con título, descripción, precios Clásica y Premium y lista de controles antes de publicar"><figcaption>Publicación para Mercado Libre: título, descripción, precios y controles antes de publicar.</figcaption></figure>
+        <figure><img src="calculadora-foto-blender.webp" width="800" height="800" loading="lazy" alt="Foto de producto de una figura verde impresa en 3D, generada con Blender"><figcaption>Foto de producto generada con Blender desde el mismo archivo.</figcaption></figure>
+      </div>
+    </article>
+
+    <div class="grilla">
+      <article class="proy">
+        <h3>tiza</h3>
+        <p class="tipo">Proyecto propio, 2026. App web para docentes.</p>
+        <ul class="hace">
+          <li>App con inicio de sesión, abierta a cualquier docente que se registre, para organizar módulos, escuelas y viajes.</li>
+          <li>Calcula los viajes de la casa a cada escuela y entre escuelas del mismo día, con recorridos de OpenRouteService.</li>
+          <li>Registro de lo que cada docente gasta en SUBE, con tablero mensual y anual.</li>
+          <li>Bot de Telegram propio y laboratorio de pruebas en Docker con su propia base de datos antes de pasar cambios a producción.</li>
+        </ul>
+        <ul class="chips" aria-label="Tecnologías"><li>Python</li><li>JavaScript</li><li>PostgreSQL</li><li>Docker</li><li>API de Telegram</li><li>Render</li></ul>
+        <p class="enlace"><a href="https://tiza-0sdp.onrender.com">Abrir tiza</a></p>
+      </article>
+
+      <article class="proy">
+        <h3>Bot Ofertas ABC y Mis horarios</h3>
+        <p class="tipo">Proyecto personal. Bot de Telegram y mini app web.</p>
+        <ul class="hace">
+          <li>Bot que consulta las ofertas de Actos Públicos Digitales (ABC) y avisa por código de cargo.</li>
+          <li>Mini app Mis horarios: grilla semanal de módulos de a 5 minutos, huecos libres y el viaje más barato o más rápido de cada día.</li>
+          <li>La lógica de horarios está separada de la pantalla y tiene pruebas automáticas con node --test.</li>
+          <li>Un script descarga los recorridos de colectivos de OpenStreetMap (API Overpass) y los actualiza cada semana con GitHub Actions.</li>
+        </ul>
+        <ul class="chips" aria-label="Tecnologías"><li>Python</li><li>JavaScript</li><li>HTML</li><li>GitHub Actions</li><li>JSON</li><li>APIs</li></ul>
+        <p class="enlace"><a href="https://github.com/MatrixGuays/abc-horarios">Ver el código</a></p>
+      </article>
+
+      <article class="proy">
+        <h3>Jarvis</h3>
+        <p class="tipo">Proyecto personal, 2026. Panel de gestión y asistente personal.</p>
+        <ul class="hace">
+          <li>Panel web con inicio de sesión para gestionar proyectos y tickets (altas, bajas y modificaciones), en contenedores Docker.</li>
+          <li>Contraseñas cifradas con bcrypt y acciones sensibles que piden confirmación explícita.</li>
+          <li>Bot de Telegram vinculado al dueño con un código: transcribe notas de voz y propone tickets que se confirman con un botón.</li>
+          <li>Pruebas automatizadas y una prueba de regresión para una falla causada por una actualización de dependencias.</li>
+        </ul>
+        <ul class="chips" aria-label="Tecnologías"><li>Python</li><li>FastAPI</li><li>SQLite</li><li>Docker</li><li>API de Telegram</li></ul>
+      </article>
+
+      <article class="proy">
+        <h3>Panel de Cuarentena</h3>
+        <p class="tipo">Proyecto personal. Análisis seguro de archivos.</p>
+        <ul class="hace">
+          <li>Entorno aislado con Windows Sandbox para descargar y abrir archivos sospechosos sin riesgo para el equipo.</li>
+          <li>Panel con modos Descargar y Analizar, consulta a VirusTotal y carpeta de cuarentena.</li>
+          <li>Liberar un archivo de la cuarentena pide doble confirmación.</li>
+        </ul>
+        <ul class="chips" aria-label="Tecnologías"><li>Windows Sandbox</li><li>PowerShell</li><li>VirusTotal</li></ul>
+      </article>
+
+      <article class="proy">
+        <div class="foto"><img src="teachermaker-springtrap.jpg" loading="lazy" alt="Figura articulada impresa en 3D, uno de los productos del catálogo de TeacherMaker"></div>
+        <h3>Sitio web de TeacherMaker</h3>
+        <p class="tipo">Proyecto propio, 2026. Tienda de impresión 3D.</p>
+        <ul class="hace">
+          <li>Tienda con catálogo, sección de lo más pedido, envíos y pedidos por WhatsApp.</li>
+          <li>Contador de consultas por producto para saber qué piden más.</li>
+        </ul>
+        <ul class="chips" aria-label="Tecnologías"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>GitHub Pages</li><li>Git</li></ul>
+        <p class="enlace"><a href="https://teachermaker20-jpg.github.io/teachermaker3d/">Visitar la tienda</a></p>
+      </article>
+
+      <article class="proy">
+        <h3>Agenda de Ferias</h3>
+        <p class="tipo">Proyecto, 2026. Aplicación de escritorio para gestionar ferias.</p>
+        <ul class="hace">
+          <li>Backend con API REST para ferias, puestos, feriantes, asignaciones y calendario.</li>
+          <li>Registros financieros con reglas propias y archivo y restauración de feriantes.</li>
+          <li>Frontend de escritorio en Flutter, en español, que consume la API.</li>
+        </ul>
+        <ul class="chips" aria-label="Tecnologías"><li>Java</li><li>Spring Boot</li><li>JPA</li><li>SQLite</li><li>Flutter</li><li>Dart</li></ul>
+        <p class="enlace"><a href="https://github.com/MatrixGuays/FeriasManager">Ver el código</a></p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band mas" aria-labelledby="t-mas">
+  <div class="wrap">
+    <div class="cabeza">
+      <h2 id="t-mas">Más proyectos</h2>
+      <p>Trabajos de la facultad, prácticas y herramientas chicas.</p>
+    </div>
+    <ul class="lista">
+      <li>
+        <h3>Inventario por talles</h3>
+        <p class="que">Programa de escritorio para un comercio: stock y vendidos por artículo, color y talle, con exportación a Excel.</p>
+        <p class="con">Python, Tkinter, JSON, openpyxl<br><a href="https://github.com/MatrixGuays/Negocios_Locales">Ver el código</a></p>
+      </li>
+      <li>
+        <h3>Sistema de gestión de usuarios</h3>
+        <p class="que">Proyecto académico de la UTN: base de datos para altas, bajas y modificaciones, acceso por roles (admin, operador, consulta), relevamiento de requerimientos, documentación funcional y tablero Kanban.</p>
+        <p class="con">SQL, bases de datos relacionales</p>
+      </li>
+      <li>
+        <h3>Pruebas automáticas en grupo</h3>
+        <p class="que">Parcial de Metodología de Sistemas II: cada integrante suma su función con sus pruebas, y GitHub Actions las corre en cada push.</p>
+        <p class="con">Python, pytest, GitHub Actions<br><a href="https://github.com/MatrixGuays/Parcial2_MSII_Grupo6">Ver el código</a></p>
+      </li>
+      <li>
+        <h3>Automatización con VBA</h3>
+        <p class="que">Macro que arma reportes automáticamente a partir de una planilla desordenada, con formularios para cargar y editar datos y documentación paso a paso.</p>
+        <p class="con">VBA (Excel), Visual Basic .NET</p>
+      </li>
+      <li>
+        <h3>Juego colaborativo con Phaser</h3>
+        <p class="que">Proyecto abierto que organicé para practicar en equipo con otros programadores, con un primer ejemplo de juego en el navegador.</p>
+        <p class="con">JavaScript, Phaser, Vite<br><a href="https://github.com/MatrixGuays/Proyectos">Ver el código</a></p>
+      </li>
+      <li>
+        <h3>Interfaces con PyQt6</h3>
+        <p class="que">Prácticas de interfaces de escritorio: ventanas, distintos tipos de layout, estilos y una pantalla de inicio de sesión con registro.</p>
+        <p class="con">Python, PyQt6<br><a href="https://github.com/MatrixGuays/PYQT6">Ver el código</a></p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section id="habilidades" class="band">
+  <div class="wrap">
+    <div class="cabeza"><h2>Habilidades</h2></div>
+    <div class="habs">
+      <div><h3>Desarrollo</h3><p>Python, JavaScript, Java, C#, SQL, HTML y CSS. FastAPI, Spring Boot, Flutter, Tkinter y PyQt6.</p></div>
+      <div><h3>Pruebas y calidad</h3><p>Pruebas automatizadas y de regresión, pytest, node --test, reporte y seguimiento de errores, documentación de requerimientos.</p></div>
+      <div><h3>Seguridad</h3><p>Análisis de archivos en entorno aislado, VirusTotal, autenticación, acceso por roles y cifrado de contraseñas con bcrypt.</p></div>
+      <div><h3>Herramientas</h3><p>Git, GitHub, GitHub Actions, Docker, PowerShell, Visual Studio Code, Excel y VBA, Blender y Bambu Studio.</p></div>
+      <div><h3>Forma de trabajo</h3><p>Metodologías ágiles con Kanban, relevamiento de requerimientos y documentación de cada proceso en archivos .md.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="experiencia" class="band mas">
+  <div class="wrap">
+    <div class="cabeza"><h2>Experiencia y formación</h2></div>
+    <ul class="linea">
+      <li>
+        <p class="cuando">Actualidad</p>
+        <div><h3>Cofundador de TeacherMaker</h3><p class="donde">Emprendimiento de diseño e impresión 3D</p>
+        <p>Diseño e impresión a pedido junto a un socio, venta por Mercado Libre y por la web propia, atención a clientes, envíos y cobros. Desarrollo del sitio y de las herramientas para calcular costos y precios.</p></div>
+      </li>
+      <li>
+        <p class="cuando">Actualidad</p>
+        <div><h3>Profesor suplente</h3><p class="donde">Escuela Secundaria N° 28, Provincia de Buenos Aires (DGCyE)</p>
+        <p>Suplencias tomadas por Actos Públicos Digitales de ABC. Trabajo frente a grupos: explicar contenidos y acompañar a cada alumno.</p></div>
+      </li>
+      <li>
+        <p class="cuando">2023 a 2026</p>
+        <div><h3>Técnico Universitario en Programación y Sistemas</h3><p class="donde">Universidad Tecnológica Nacional, Facultad Regional Avellaneda, sede CUDI. Finalizado.</p></div>
+      </li>
+      <li>
+        <p class="cuando">En curso</p>
+        <div><h3>Tramo de Formación Pedagógica</h3><p class="donde">UTN, Facultad Regional Avellaneda</p></div>
+      </li>
+      <li>
+        <p class="cuando">2020 a 2023</p>
+        <div><h3>Encargado de inyección</h3><p class="donde">Rhiners, Inc.</p>
+        <p>Análisis y solución de fallas en máquinas de inyección, ajuste de parámetros de proceso y mantenimiento preventivo y correctivo.</p></div>
+      </li>
+    </ul>
+    <p style="margin-top:22px;color:var(--soft)">Español nativo. Inglés básico, con lectura técnica.</p>
+  </div>
+</section>
+</main>
+
+<footer id="contacto" class="band">
+  <div class="wrap">
+    <div>
+      <h2>Hablemos</h2>
+      <p>Si tenés un puesto junior de desarrollo, QA, soporte o seguridad, me encantaría charlarlo.</p>
+    </div>
+    <div class="contacto">
+      <p><span>Mail</span><a href="mailto:nahuedev20@gmail.com">nahuedev20@gmail.com</a></p>
+      <p><span>GitHub</span><a href="https://github.com/MatrixGuays">github.com/MatrixGuays</a></p>
+    </div>
+    <p class="firma">Nahuel Ojeda, 2026. Página hecha con HTML y CSS.</p>
+  </div>
+</footer>
+
+<script>
+{
+  const g = document.getElementById('galeria');
+  const mover = d => {
+    const f = g.querySelector('figure');
+    if (!f) return;
+    g.scrollBy({left: d * (f.getBoundingClientRect().width + 16), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+  };
+  document.getElementById('ant').addEventListener('click', () => mover(-1));
+  document.getElementById('sig').addEventListener('click', () => mover(1));
+  g.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') { e.preventDefault(); mover(1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); mover(-1); }
+  });
+}
+</script>
+</body>
+</html>
