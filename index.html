@@ -61,7 +61,9 @@ header h1{font-size:clamp(54px,9vw,112px);font-variation-settings:"wdth" 62;lett
 .datos{margin-top:22px;font-size:15px;color:#cfdcd6}
 .datos b{color:var(--tiza)}
 .ventana{border-radius:14px;overflow:hidden;box-shadow:0 30px 60px -20px rgba(0,0,0,.55);border:1px solid rgba(243,246,242,.18);background:#1b1d21}
-.ventana .barra{display:flex;gap:7px;padding:10px 12px;background:#2a2d33}
+.ventana .barra{display:flex;align-items:center;gap:7px;padding:10px 14px;background:#2a2d33}
+.ventana .barra span{margin-left:8px;font-size:13px;color:#c9ced6;font-weight:600}
+.ventana{max-width:520px;margin-left:auto}
 .ventana .barra i{width:11px;height:11px;border-radius:50%;background:#555a62}
 .ventana .barra i:first-child{background:var(--pla)}
 .pie-foto{font-size:14px;color:#cfdcd6;margin-top:16px;text-align:right}
@@ -160,8 +162,8 @@ footer p{color:#cfdcd6;margin-top:12px;max-width:48ch}
     </div>
     <figure style="margin:0">
       <div class="ventana">
-        <div class="barra" aria-hidden="true"><i></i><i></i><i></i></div>
-        <img src="calculadora-app.webp?v=2" width="1600" height="1000" alt="Pantalla principal de la Calculadora TeacherMaker: archivo cargado, placas laminadas, costo de producción y precios para la web y Mercado Libre">
+        <div class="barra"><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><span>Calculadora TeacherMaker</span></div>
+        <img src="calculadora-resumen.webp?v=2" width="1176" height="1580" alt="Resumen de la Calculadora TeacherMaker: costo de producción, precio para la web y para Mercado Libre, con el detalle de cada costo y comisión">
       </div>
       <figcaption class="pie-foto">Calculadora TeacherMaker, mi proyecto más grande</figcaption>
     </figure>
@@ -199,6 +201,7 @@ footer p{color:#cfdcd6;margin-top:12px;max-width:48ch}
         </div>
       </div>
       <div class="galeria" id="galeria" tabindex="0" aria-label="Capturas de la Calculadora TeacherMaker">
+        <figure><img src="calculadora-app.webp?v=2" width="1600" height="1000" loading="lazy" alt="Pantalla principal de la Calculadora TeacherMaker: archivo cargado, datos de la pieza, costos y precios"><figcaption>Pantalla principal: cargás el archivo y ves el costo y el precio al instante.</figcaption></figure>
         <figure><img src="calculadora-cama.webp?v=2" width="1600" height="1228" loading="lazy" alt="Ventana Preparar la cama: 78 copias de una pieza en vista 3D, con soportes en verde, filamento y tiempo totales"><figcaption>Preparar la cama: 78 copias laminadas, revisadas capa por capa.</figcaption></figure>
         <figure><img src="calculadora-presupuesto.webp?v=2" width="1600" height="1215" loading="lazy" alt="Ventana Presupuesto con multiplicador de venta, descuento y vista previa del presupuesto en PDF"><figcaption>Presupuesto en PDF con marca, descuento y ganancia que solo ve el vendedor.</figcaption></figure>
         <figure><img src="calculadora-publicacion.webp?v=2" width="1600" height="1148" loading="lazy" alt="Ventana Preparar la publicación con título, descripción, precios Clásica y Premium y lista de controles antes de publicar"><figcaption>Publicación para Mercado Libre: título, descripción, precios y controles antes de publicar.</figcaption></figure>
