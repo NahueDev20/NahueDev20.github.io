@@ -60,18 +60,21 @@ header h1{font-size:clamp(54px,9vw,112px);font-variation-settings:"wdth" 62;lett
 .btn:hover{transform:translateY(-1px)}
 .datos{margin-top:22px;font-size:15px;color:#cfdcd6}
 .datos b{color:var(--tiza)}
-.ventana{border-radius:14px;overflow:hidden;box-shadow:0 30px 60px -20px rgba(0,0,0,.55);border:1px solid rgba(243,246,242,.18);background:#1b1d21;transform:rotate(1.2deg)}
+.ventana{border-radius:14px;overflow:hidden;box-shadow:0 30px 60px -20px rgba(0,0,0,.55);border:1px solid rgba(243,246,242,.18);background:#1b1d21}
 .ventana .barra{display:flex;gap:7px;padding:10px 12px;background:#2a2d33}
 .ventana .barra i{width:11px;height:11px;border-radius:50%;background:#555a62}
 .ventana .barra i:first-child{background:var(--pla)}
 .pie-foto{font-size:14px;color:#cfdcd6;margin-top:16px;text-align:right}
-@media (prefers-reduced-motion:reduce){.ventana{transform:none}.btn:hover{transform:none}}
-@media (max-width:860px){header .wrap{grid-template-columns:minmax(0,1fr)}.ventana{transform:none}.pie-foto{text-align:left}}
+@media (prefers-reduced-motion:reduce){.btn:hover{transform:none}}
+@media (max-width:860px){header .wrap{grid-template-columns:minmax(0,1fr)}.pie-foto{text-align:left}}
 
 /* Proyecto destacado */
 .cabeza{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 32px;margin-bottom:clamp(24px,3vw,40px)}
 .cabeza p{max-width:58ch;color:var(--soft)}
-.destacado{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(24px,3.5vw,56px);align-items:start}
+.destacado{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(20px,2.5vw,32px)}
+.destacado .texto{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,4fr);gap:8px clamp(24px,3.5vw,56px);align-items:start}
+.destacado .texto>h3,.destacado .texto>.tipo{grid-column:1/-1}
+.destacado .lado{display:flex;flex-direction:column;gap:6px}
 .tipo{font-size:15px;color:var(--soft);margin:8px 0 14px}
 ul.hace{margin:0;padding-left:1.1em}
 ul.hace li{margin:6px 0}
@@ -79,18 +82,18 @@ ul.hace li::marker{color:var(--pla)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;padding:0;list-style:none}
 .chips li{background:var(--chip);border-radius:6px;padding:3px 10px;font-size:14px;font-weight:600}
 .galeria{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:thin}
-.galeria figure{flex:0 0 86%;scroll-snap-align:start;margin:0}
-.galeria img{border-radius:12px;border:1px solid var(--line);width:100%;height:auto;aspect-ratio:auto}
-.galeria figcaption{font-size:14px;color:var(--soft);margin-top:8px}
+.galeria figure{flex:0 0 100%;scroll-snap-align:start;margin:0;display:flex;flex-direction:column;align-items:center}
+.galeria img{width:auto;max-width:100%;height:auto;max-height:min(78vh,760px);border-radius:14px}
+.galeria figcaption{font-size:15px;color:var(--soft);margin-top:12px;text-align:center}
 .flechas{display:flex;gap:10px;margin-top:6px}
 .flechas button{min-width:44px;min-height:44px;border-radius:999px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-weight:700;cursor:pointer;padding:0 16px}
 .flechas button:hover{border-color:var(--pla)}
-@media (max-width:860px){.destacado{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:860px){.destacado .texto{grid-template-columns:minmax(0,1fr)}}
 
 /* Grilla de proyectos */
 .grilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:clamp(16px,2vw,28px);margin-top:clamp(40px,5vw,72px)}
 .proy{background:var(--panel);border-radius:16px;padding:clamp(20px,2.4vw,30px);display:flex;flex-direction:column}
-.proy .foto{margin:-4px -4px 18px;border-radius:10px;overflow:hidden;aspect-ratio:16/9;background:#e9e3d8}
+.proy .foto{margin:-4px -4px 18px;border-radius:10px;overflow:hidden;aspect-ratio:4/3;background:#b9b9b9}
 .proy .foto img{width:100%;height:100%;object-fit:cover}
 .proy .enlace{margin-top:auto;padding-top:18px}
 .enlace a{font-weight:700;text-decoration-color:var(--pla);text-decoration-thickness:2px;text-underline-offset:4px}
@@ -158,7 +161,7 @@ footer p{color:#cfdcd6;margin-top:12px;max-width:48ch}
     <figure style="margin:0">
       <div class="ventana">
         <div class="barra" aria-hidden="true"><i></i><i></i><i></i></div>
-        <img src="calculadora-app.webp" width="1246" height="821" alt="Pantalla principal de la Calculadora TeacherMaker: archivo cargado, placas laminadas, costo de producción y precios para la web y Mercado Libre">
+        <img src="calculadora-app.webp" width="1600" height="1000" alt="Pantalla principal de la Calculadora TeacherMaker: archivo cargado, placas laminadas, costo de producción y precios para la web y Mercado Libre">
       </div>
       <figcaption class="pie-foto">Calculadora TeacherMaker, mi proyecto más grande</figcaption>
     </figure>
@@ -174,29 +177,32 @@ footer p{color:#cfdcd6;margin-top:12px;max-width:48ch}
     </div>
 
     <article class="destacado" aria-labelledby="p-calc">
-      <div>
+      <div class="texto">
         <h3 id="p-calc">Calculadora TeacherMaker</h3>
         <p class="tipo">Proyecto propio en desarrollo, 2026. Aplicación de escritorio para Windows.</p>
-        <ul class="hace">
+        <ul class="hace" style="margin-top:0">
           <li>Lee archivos .3mf y .stl, lamina cada placa con Bambu Studio y obtiene los gramos y el tiempo de impresión.</li>
           <li>Calcula el costo real (material, luz, desgaste y margen de error) y el precio para la web y para Mercado Libre, con comisión e impuestos descontados.</li>
           <li>Prepara la cama de impresión con vista previa 3D y llena la placa con todas las copias que entran.</li>
           <li>Arma presupuestos en PDF, el texto de cada publicación y fotos de producto con Blender.</li>
           <li>Instalador para Windows con actualización automática; las versiones se publican en GitHub.</li>
         </ul>
-        <ul class="chips" aria-label="Tecnologías">
+        <div class="lado">
+        <ul class="chips" aria-label="Tecnologías" style="margin-top:0">
           <li>Bambu Studio</li><li>Blender</li><li>GitHub</li><li>Windows</li>
         </ul>
+        <p class="tipo" style="margin:10px 0 0">Mirá las pantallas con las flechas o deslizando.</p>
         <div class="flechas" aria-label="Mover capturas">
           <button type="button" id="ant" aria-label="Captura anterior">Anterior</button>
           <button type="button" id="sig" aria-label="Captura siguiente">Siguiente</button>
         </div>
+        </div>
       </div>
       <div class="galeria" id="galeria" tabindex="0" aria-label="Capturas de la Calculadora TeacherMaker">
-        <figure><img src="calculadora-cama.webp" width="1400" height="1076" loading="lazy" alt="Ventana Preparar la cama: 78 copias de una pieza en vista 3D, con soportes en verde, filamento y tiempo totales"><figcaption>Preparar la cama: 78 copias laminadas, revisadas capa por capa.</figcaption></figure>
-        <figure><img src="calculadora-presupuesto.webp" width="1400" height="1065" loading="lazy" alt="Ventana Presupuesto con multiplicador de venta, descuento y vista previa del presupuesto en PDF"><figcaption>Presupuesto en PDF con marca, descuento y ganancia que solo ve el vendedor.</figcaption></figure>
-        <figure><img src="calculadora-publicacion.webp" width="1400" height="1006" loading="lazy" alt="Ventana Preparar la publicación con título, descripción, precios Clásica y Premium y lista de controles antes de publicar"><figcaption>Publicación para Mercado Libre: título, descripción, precios y controles antes de publicar.</figcaption></figure>
-        <figure><img src="calculadora-foto-blender.webp" width="800" height="800" loading="lazy" alt="Foto de producto de una figura verde impresa en 3D, generada con Blender"><figcaption>Foto de producto generada con Blender desde el mismo archivo.</figcaption></figure>
+        <figure><img src="calculadora-cama.webp" width="1600" height="1228" loading="lazy" alt="Ventana Preparar la cama: 78 copias de una pieza en vista 3D, con soportes en verde, filamento y tiempo totales"><figcaption>Preparar la cama: 78 copias laminadas, revisadas capa por capa.</figcaption></figure>
+        <figure><img src="calculadora-presupuesto.webp" width="1600" height="1215" loading="lazy" alt="Ventana Presupuesto con multiplicador de venta, descuento y vista previa del presupuesto en PDF"><figcaption>Presupuesto en PDF con marca, descuento y ganancia que solo ve el vendedor.</figcaption></figure>
+        <figure><img src="calculadora-publicacion.webp" width="1600" height="1148" loading="lazy" alt="Ventana Preparar la publicación con título, descripción, precios Clásica y Premium y lista de controles antes de publicar"><figcaption>Publicación para Mercado Libre: título, descripción, precios y controles antes de publicar.</figcaption></figure>
+        <figure><img src="calculadora-foto-blender.webp" width="1200" height="1200" loading="lazy" alt="Foto de producto de una figura verde impresa en 3D, generada con Blender"><figcaption>Foto de producto generada con Blender desde el mismo archivo.</figcaption></figure>
       </div>
     </article>
 
@@ -251,7 +257,7 @@ footer p{color:#cfdcd6;margin-top:12px;max-width:48ch}
       </article>
 
       <article class="proy">
-        <div class="foto"><img src="teachermaker-springtrap.jpg" loading="lazy" alt="Figura articulada impresa en 3D, uno de los productos del catálogo de TeacherMaker"></div>
+        <div class="foto"><img src="teachermaker-llavero.jpg" width="1200" height="900" loading="lazy" alt="Llavero impreso en 3D en tres colores, uno de los productos de TeacherMaker"></div>
         <h3>Sitio web de TeacherMaker</h3>
         <p class="tipo">Proyecto propio, 2026. Tienda de impresión 3D.</p>
         <ul class="hace">
